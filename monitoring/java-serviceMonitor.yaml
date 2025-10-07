@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: java-servicemonitor
+  labels: 
+    release: prometheus
+    app: java-app
+spec:
+  endpoints:
+  - port: metrics
+    interval: 20s
+  namespaceSelector:
+    matchNames:
+    - default
+  selector:
+    matchLabels:
+      # Labels on Java app service
+      app: java-app
+
+
+
+
